@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,700;1,8..144,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital@0;1&display=swap');
+
+:root{
+    --purple:#b57edc;
+}
+
+*{
+    margin:0; padding: 0;
+    font-family:'Open Sans', sans-serif;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration:none;
+    text-transform: none;
+    transition: .2s linear;
+}
+
+html{
+    font-size:62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x:hidden;
+}
+
+section{
+    padding: 2rem 7%;
+}
+
+/* -- header -- */
+
+header{
+    position: fixed;
+    top:0; left: 0; right: 0;
+    background: #b9c6ce;
+    padding: 2rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+header .logo{
+    font-size: 3rem;
+    color:#333;
+    font-weight: bolder;
+}
+
+header .navbar a{
+    font-size: 2rem;
+    padding: 0 1.5rem;
+    color:#666;
+}
+
+header .navbar a:hover{
+    color:var(--purple);
+}
+
+header .icons a{
+    font-size: 2.5rem;
+    color: #333;
+    margin-left: 1.5rem;
+}
+
+header .icons a:hover{
+    color:var(--purple);
+}
+
+
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+
+}
+
+/* =========================================
+   SECCIÓN FAQ
+   ========================================= */
+
+/* Encabezado */
+.faq-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente en su caja */
+    align-items: flex-start; /* Alinea el texto a la izquierda */
+    
+    background-color: #efeddc;
+    min-height: 20rem; /* Le damos más altura para que respire */
+    
+    /* 12rem arriba para que el header fijo no lo tape, 7% a los lados y 3rem abajo */
+    padding: 12rem 7% 3rem 7%; 
+
+}
+
+.faq-header h1 {
+    font-family:'Roboto Serif', serif;
+    font-size: 3rem;
+    color: #333;
+}
+
+.faq-header span {
+    color: var(--text-light);
+    font-size: 1.3rem;
+    padding: 0rem;
+    line-height: 1.5;
+    display: block;
+    margin-bottom: 2rem; 
+}
+
+/* =========================================
+   CONTENEDOR DE PREGUNTAS
+   ========================================= */
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Caja de cada pregunta */
+.faq-item {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* Efecto al pasar el mouse por la caja */
+.faq-item:hover {
+    box-shadow: 0 6px 20px rgba(181, 126, 220, 0.15);
+    border-color: rgba(181, 126, 220, 0.3);
+}
+
+/* La pregunta (Summary) */
+.faq-question {
+    padding: 1.8rem 2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    list-style: none; /* Quita la flecha por defecto del navegador */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+/* Quitar la flecha por defecto en navegadores WebKit (Chrome, Safari, Edge) */
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+/* Cambiar color de la pregunta cuando está abierta */
+.faq-item[open] .faq-question {
+    color: var(--purple);
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* El icono de la flecha */
+.faq-question i {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Rotar la flecha cuando está abierta */
+.faq-item[open] .faq-question i {
+    transform: rotate(180deg);
+    color: var(--purple);
+}
+
+/* La respuesta */
+.faq-answer {
+    padding: 0 2rem;
+    background-color: #fafafa;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+}
+
+/* Mostrar la respuesta cuando está abierta */
+.faq-item[open] .faq-answer {
+    padding: 1.5rem 2rem 2rem 2rem;
+    max-height: 500px; /* Suficiente para el texto */
+    opacity: 1;
+}
+
+.faq-answer p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.faq-answer strong {
+    color: var(--text-dark);
+}
+
+/* -- cards --*/
+
+.faq-contac {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente en su caja */
+    align-items: flex-start; /* Alinea el texto a la izquierda */
+    
+    background-color: #efeddc;
+    min-height: 10rem; /* Le damos más altura para que respire */
+    
+    /* 12rem arriba para que el header fijo no lo tape, 7% a los lados y 3rem abajo */
+    padding: 0rem 7% 0rem 7%; 
+
+}
+
+.faq-contac h1 {
+    font-family:'Roboto Serif', serif;
+    font-size: 3rem;
+    color: #333;
+}
+
+.card{
+    background: #efeddc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 5rem;
+}
+
+.card .icons{
+    background: #fff;
+    border: .1rem solid rgba(0, 0, 0, .1);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    flex: 1 1 20rem;
+}
+
+.card .icons a{
+    font-size: 5rem;
+    color: var(--purple);
+}
+
+.card .icons .info span{
+    color: #333;
+    display: block;
+    margin-left: 2rem;
+    font-size: 1.3rem;
+}
+
+/* -- footer --*/
+
+.footer{
+    background: #010203;
+}
+
+.footer .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer .box-container .box img{
+    width: 13rem;
+    height: 10rem;
+}
+
+.footer .box-container .box{
+    flex: 1 1 25rem;
+}
+
+.footer .box-container .box h3{
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem 0;
+}
+
+.footer .box-container .box a{
+    display: block;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 1rem 0;
+}
+
+.footer .box-container .box span{
+    font-family: 'Open Sans', sans-serif;
+}
+
+label{
+    display: block;
+    color: #fff;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+hr{
+    border: 1px solid #fff;
+}
