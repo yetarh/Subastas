@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,700;1,8..144,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital@0;1&display=swap');
+
+
+:root{
+	--purple:#b57edc;
+}
+
+*{
+	margin:0; padding: 0;
+	font-family:'Open Sans', sans-serif;
+	box-sizing: border-box;
+	outline: none; border: none;
+	text-decoration:none;
+	text-transform: none;
+	transition: .2s linear;
+}
+
+html{
+	font-size:62.5%;
+	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
+	overflow-x:hidden;
+}
+
+section{
+	padding: 2rem 7%;
+	background: #efeddc;
+}
+
+/* -- header -- */
+
+header{
+	position: fixed;
+	top:0; left: 0; right: 0;
+	background: #b9c6ce;
+	padding: 2rem 9%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	z-index: 1000;
+	box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+header .logo{
+	font-size: 3rem;
+	color:#333;
+	font-weight: bolder;
+}
+
+header .navbar a{
+	font-size: 2rem;
+	padding: 0 1.5rem;
+	color:#666;
+}
+
+header .navbar a:hover{
+	color:var(--purple);
+}
+
+header .icons a{
+	font-size: 2.5rem;
+	color: #333;
+	margin-left: 1.5rem;
+}
+
+header .icons a:hover{
+	color:var(--purple);
+}
+
+/* -- content -- */
+
+.profile-title {
+	display: flex;
+	align-items: flex-end;
+	min-height: 17vh;
+    font-family: 'Roboto Serif', serif;
+    font-size: 3rem;
+    color: #333;
+}
+
+.profile-box {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    margin-top: 3.5rem;
+    color: #333;
+}
+
+.block .image {
+    display: flex;
+    gap: 1.5rem;
+    width: 350px;    
+}
+
+.image {
+    display: flex;
+    flex-direction: column; /* Apila la imagen y el botón verticalmente */
+    align-items: center;    /* Los centra horizontalmente */
+    gap: 1rem;              /* Separación entre la imagen y el botón */
+    width: 300px;           /* Ancho fijo para esta columna */
+    flex-shrink: 0;         /* Evita que se encoja si la pantalla es pequeña */
+}
+
+.profile-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;      /* Evita que la foto se deforme */
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    background-color: #f9f9f9;
+}
+
+.btn-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;            /* Espacio entre el icono y el texto */
+    background-color: #e9c993; /* Tu color morado */
+    color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;            /* Ocupa el mismo ancho que la imagen */
+    transition: background 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.btn-upload:hover {
+    background-color: #d7b67f;
+}
+
+.image input[type="file"] {
+    width: 100%;
+    height: 250px;
+    border: 1px solid #333;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 1.5rem;
+}
+
+.content input[type="text"],
+.content textarea {
+    width: 80%;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: #333;
+    box-sizing: border-box;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.05);
+}
+
+.content input[type="text"]::placeholder,
+.content textarea::placeholder {
+    color: #999;
+}
+
+.content textarea {
+    resize: none;
+    min-height: 140px;
+}
+
+.content .row-selects {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.select-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.select-group label {
+    font-size: 1rem;
+    color: #333;
+    white-space: nowrap;
+}
+
+.select-group select {
+    padding: 0.6rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 1rem;
+    width: 200px;
+    cursor: pointer;
+}
+
+.btn-save {
+    align-self: flex-end;
+    margin-top: 2rem;
+    margin-right: 20%;
+    margin-bottom: 4rem;
+    background-color: #e9c993;
+    color: #fff;
+    border: none;
+    padding: 1.5rem;
+    width: 15rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #d7b67f;
+}
+
+/* -- footer --*/
+
+.footer{
+	background: #010203;
+}
+
+.footer .box-container{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.footer .box-container .box img{
+	width: 13rem;
+	height: 10rem;
+}
+
+.footer .box-container .box{
+	flex: 1 1 25rem;
+}
+
+.footer .box-container .box h3{
+	color: #fff;
+	font-size: 2rem;
+	padding: 1rem 0;
+}
+
+.footer .box-container .box a{
+	display: block;
+	color: #fff;
+	font-size: 1.5rem;
+	padding: 1rem 0;
+}
+
+.footer .box-container .box span{
+	font-family: 'Open Sans', sans-serif;
+}
+
+
+label{
+	display: block;
+	color: #fff;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+hr{
+	border: 1px solid #fff;
+}
