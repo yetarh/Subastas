@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    
+    <link rel="stylesheet" href="Producto.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+       <a href="" class="logo">Mueble Subastas</a>
+
+    <nav class="navbar">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Subastas</a>
+        <a href="vender.html">Vender</a>
+        <a href="Ayuda.html">Ayuda</a>
+        <a href="Perfil.html">Perfil</a>
+    </nav>
+
+        <div class="icons">
+            <a href="" class="fas fa-user"></a>
+            <a href="" class="fas fa-bell"></a>
+        </div>
+    </header>
+
+    <section class="ficha-producto">
+
+        <button class="btn-volver" onclick="window.location.href='../Catalogo/Catalogo.html'">
+            <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        
+        <div class="ficha-container">
+            
+            <!-- Columna Izquierda: Imagen -->
+            <div class="ficha-imagen">
+                <img src="../Vender/uploads/<?php echo htmlspecialchars($prod['imagen']); ?>" alt="<?php echo htmlspecialchars($prod['nombre']); ?>">
+            </div>
+
+            <!-- Columna Derecha: Información -->
+            <div class="ficha-info">
+                <h1></h1>
+                
+                <!-- SECCIÓN DE PRECIOS DINÁMICA -->
+                <div class="precios" style="background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 1.5rem;">
+                    <p style="font-size: 1.4rem; color: #666; margin-bottom: 0.5rem;">
+                        Precio de salida: <strong style="color: #333;">$<?php echo number_format($prod['precio'], 2); ?></strong>
+                    </p>
+                    <p style="font-size: 1.6rem; color: var(--purple); font-weight: bold; margin: 0;">
+                        Oferta actual: 
+                        <span id="ofertaActual" style="font-size: 2.2rem;">
+                        
+                        </span>
+                    </p>
+                </div>
+
+                <!-- FORMULARIO DE OFERTA -->
+                <div class="form-oferta" style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                    <input type="number" id="nuevaOferta" placeholder="Oferta mayor a $<?php echo number_format($oferta_actual, 2); ?>" step="0.01" style="flex: 1; padding: 1.2rem; border: 2px solid #ccc; border-radius: 8px; font-size: 1.2rem;">
+                    <button class="btn-ofertar" onclick="realizarOferta(<?php echo $prod['id']; ?>)" style="background-color: var(--purple); color: #fff; border: none; padding: 1.2rem 2.5rem; font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer;">Hacer una oferta</button>
+                </div>
+                <div id="mensajeError" style="font-weight: bold; margin-bottom: 1.5rem; font-size: 1.2rem;"></div>
+                
+                <div class="detalles">
+                    <h3>Descripción</h3>
+                    <p></p>
+                    
+                    
+                        <h3>Características</h3>
+                        <p></p>
+                    
+
+                    <h3>Detalles de la subasta</h3>
+                    <ul class="fechas-lista">
+                        <li><i class="fa-regular fa-calendar-plus"></i> <strong>Publicado el:</strong> </li>
+                        
+                       </li>
+                
+                            <li><i class="fa-regular fa-calendar-xmark"></i> <strong>Cierra el:</strong> Por definir</li>
+                        
+                    </ul>
+                </div>
+
+                <!-- Botones de Acción Extra -->
+                <div class="acciones" style="margin-top: 2rem;">
+                    <button class="btn-vendedor" style="background-color: #fff; color: #333; border: 2px solid #ccc; padding: 1.2rem 2.5rem; font-size: 1.2rem; border-radius: 8px; cursor: pointer; flex: 1;">Contactar al vendedor</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>Mueble Subastas</h3>
+                <img src="../img/logo.png" alt="Logo">
+            </div>
+            <div class="box">
+                <h3>Enlaces</h3>
+                    <nav class="navbar">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Subastas</a>
+        <a href="vender.html">Vender</a>
+        <a href="Ayuda.html">Ayuda</a>
+        <a href="Perfil.html">Perfil</a>
+    </nav>
+            </div>
+            <div class="box">
+                <h3>Redes sociales</h3>
+                <a href="" class="fa-brands fa-facebook"><span> Facebook</span></a>
+                <a href="" class="fa-brands fa-instagram"><span> Instagram</span></a>
+                <a href="" class="fa-brands fa-youtube"><span> Youtube</span></a>
+                <a href="" class="fa-brands fa-linkedin"><span> Linkedin</span></a>
+            </div>
+            <div class="box">
+                <h3>Legales</h3>
+                <a href="" class="fas fa-shield-alt"><span> Politicas de privacidad</span></a>
+                <a href="" class="fas fa-file-contract"><span> Terminos de uso</span></a>
+                <a href="" class="fas fa-cookie"><span> Cookies</span></a>
+            </div>
+        </div>
+        <hr><br><br>
+        <label>Copyright 2026 Yareth Pazarón Pérez 23580036 Todos los derechos están reservados</label>
+    </section>
+
+    <!-- SCRIPT DE JAVASCRIPT PARA ACTUALIZAR EN TIEMPO REAL -->
+    <script>
+    function realizarOferta(idProducto) {
+        const inputOferta = document.getElementById('nuevaOferta');
+        const valorOferta = parseFloat(inputOferta.value);
+        const divError = document.getElementById('mensajeError');
+        const spanOferta = document.getElementById('ofertaActual');
+
+        // Extraer el valor actual (quitando el $ y las comas)
+        let ofertaTexto = spanOferta.innerText.replace('$', '').replace(/,/g, '');
+        let ofertaActual = parseFloat(ofertaTexto);
+
+        if (isNaN(valorOferta) || valorOferta <= 0) {
+            divError.innerText = "Por favor, ingresa un número válido.";
+            divError.style.color = "red";
+            return;
+        }
+
+        if (valorOferta <= ofertaActual) {
+            divError.innerText = "Tu oferta debe ser mayor a la oferta actual ($" + ofertaActual.toFixed(2) + ").";
+            divError.style.color = "red";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('id', idProducto);
+        formData.append('oferta', valorOferta);
+
+        fetch('procesar_oferta.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                spanOferta.innerText = "$" + data.nueva_oferta.toFixed(2);
+                divError.innerText = "¡Oferta realizada con éxito!";
+                divError.style.color = "green";
+                inputOferta.value = ""; 
+                inputOferta.placeholder = "Oferta mayor a $" + data.nueva_oferta.toFixed(2);
+            } else {
+                divError.innerText = data.mensaje;
+                divError.style.color = "red";
+            }
+        })
+        .catch(error => {
+            divError.innerText = "Error de conexión con el servidor.";
+            divError.style.color = "red";
+        });
+    }
+    </script>
+
+</body>
+</html>
